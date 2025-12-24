@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hortalizas Frescas - Del Campo a tu Mesa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero-section {
+            background: linear-gradient(to right, #fdfdfd 50%, #f7fee7 50%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .image-glow {
+            position: relative;
+        }
+        .image-glow::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%;
+            height: 110%;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: -1;
+        }
+
+        /* Estilo para las imágenes del catálogo para que tengan zoom suave */
+        .product-img {
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .product-img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="text-green-600 text-2xl"><i class="fas fa-leaf"></i></span>
+                    <span class="text-xl font-bold text-gray-900 tracking-tight">EcoHortalizas</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#inicio" class="hover:text-green-600 transition">Inicio</a>
+                    <a href="#productos" class="hover:text-green-600 transition">Productos</a>
+                    <a href="#contacto" class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition shadow-md">Pedir Ahora</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Portada -->
+    <section id="inicio" class="hero-section min-h-screen flex items-center pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Columna de Texto -->
+                <div class="lg:w-1/2 text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center space-x-2 bg-green-100 text-green-800 px-4 py-1.5 rounded-full mb-8">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <span class="text-xs font-black uppercase tracking-widest">Directo del Huerto</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-[1.1] mb-8">
+                        Saludables, <span class="text-green-600">frescas</span> y 100% naturales
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-10 leading-relaxed max-w-xl">
+                        Descubre el verdadero sabor de la tierra. Nuestras hortalizas son cosechadas al punto exacto de madurez para garantizar nutrientes y frescura en tu mesa.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#productos" class="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-2xl text-lg font-bold transition shadow-2xl shadow-green-200 flex items-center justify-center gap-2">
+                            Ver Productos
+                        </a>
+                        <a href="https://wa.me/1234567890" class="bg-white border-2 border-gray-100 hover:border-green-600 text-gray-700 px-10 py-4 rounded-2xl text-lg font-bold transition flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp text-green-500 text-xl"></i> Chat por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna de Imagen Principal -->
+                <div class="lg:w-1/2 order-1 lg:order-2 image-glow">
+                    <div class="relative">
+                        <!-- Decoración -->
+                        <div class="absolute -top-10 -left-10 w-64 h-64 bg-yellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+                        <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-green-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+                        
+                        <!-- Imagen Principal -->
+                        <div class="relative rounded-[3rem] overflow-hidden shadow-[0_35px_60px_-15px_rgba(0,0,0,0.15)] border-[16px] border-white">
+                            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1200&auto=format&fit=crop" 
+                                 alt="Cesta de hortalizas variadas frescas" 
+                                 class="w-full h-[500px] object-cover">
+                            
+                            <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-5 py-3 rounded-2xl shadow-lg border border-white/50">
+                                <p class="text-green-600 font-bold text-sm uppercase tracking-tighter">Cosechado hoy</p>
+                                <p class="text-gray-900 font-black text-xl">100% Orgánico</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="productos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Favoritos de Temporada</h2>
+            <p class="text-gray-500">Seleccionamos lo mejor de nuestra tierra para ti</p>
+            <div class="w-20 h-1.5 bg-green-500 mx-auto rounded-full mt-6"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Producto 1: Tomates -->
+            <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 card-hover border border-gray-50">
+                <div class="h-64 overflow-hidden">
+                    <img src="https://i0.wp.com/placeres.pe/wp-content/uploads/2023/08/tomate.jpg?fit=1200%2C797&ssl=1" 
+                         class="w-full h-full object-cover product-img" alt="Tomates maduros en rama">
+                </div>
+                <div class="p-8">
+                    <h4 class="text-xl font-bold mb-1">Tomate de Huerto</h4>
+                    <p class="text-gray-400 text-sm mb-6 uppercase tracking-widest font-bold text-[10px]">Caja 1kg • Jugosos</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-600 font-extrabold text-2xl">$3.20</span>
+                        <button class="bg-green-100 text-green-700 p-3 rounded-2xl hover:bg-green-600 hover:text-white transition-colors duration-300">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2: Zanahorias -->
+            <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 card-hover border border-gray-50">
+                <div class="h-64 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=800&auto=format&fit=crop" 
+                         class="w-full h-full object-cover product-img" alt="Zanahorias frescas con hojas">
+                </div>
+                <div class="p-8">
+                    <h4 class="text-xl font-bold mb-1">Zanahoria Baby</h4>
+                    <p class="text-gray-400 text-sm mb-6 uppercase tracking-widest font-bold text-[10px]">Atado • Dulces</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-600 font-extrabold text-2xl">$1.50</span>
+                        <button class="bg-green-100 text-green-700 p-3 rounded-2xl hover:bg-green-600 hover:text-white transition-colors duration-300">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3: Lechugas -->
+            <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 card-hover border border-gray-100">
+                <div class="h-64 overflow-hidden">
+                    <img src="https://huertotantepuppe.cl/wp-content/uploads/2023/01/lechugas-mix-1.jpg" 
+                         class="w-full h-full object-cover product-img" alt="Lechugas verdes y frescas">
+                </div>
+                <div class="p-8">
+                    <h4 class="text-xl font-bold mb-1">Mix de Lechugas</h4>
+                    <p class="text-gray-400 text-sm mb-6 uppercase tracking-widest font-bold text-[10px]">Bolsa 300g • Crujientes</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-600 font-extrabold text-2xl">$2.10</span>
+                        <button class="bg-green-100 text-green-700 p-3 rounded-2xl hover:bg-green-600 hover:text-white transition-colors duration-300">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 4: Pimientos -->
+            <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 card-hover border border-gray-100">
+                <div class="h-64 overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThdj3KgGC5ucbUudFmREVljrq5mMdmUwifhA&s" 
+                         class="w-full h-full object-cover product-img" alt="Pimientos de colores variados">
+                </div>
+                <div class="p-8">
+                    <h4 class="text-xl font-bold mb-1">Pimientos Trio</h4>
+                    <p class="text-gray-400 text-sm mb-6 uppercase tracking-widest font-bold text-[10px]">Pack 3u • Coloridos</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-600 font-extrabold text-2xl">$2.80</span>
+                        <button class="bg-green-100 text-green-700 p-3 rounded-2xl hover:bg-green-600 hover:text-white transition-colors duration-300">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contacto con Imagen de Fondo -->
+    <section id="contacto" class="py-24 relative overflow-hidden">
+        <!-- Fondo con imagen desenfocada -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover filter brightness-50" alt="Campo de cultivo">
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="bg-white/10 backdrop-blur-xl rounded-[3rem] p-12 md:p-20 text-center border border-white/20 shadow-2xl">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6">¿Quieres frescura real hoy mismo?</h2>
+                <p class="text-xl text-green-50 mb-12 font-medium">
+                    Haz tu pedido por WhatsApp y recíbelo en menos de 24 horas en la puerta de tu casa.
+                </p>
+                <div class="flex flex-col items-center gap-6">
+                    <a href="https://wa.me/1234567890" class="bg-green-500 hover:bg-green-400 text-white px-14 py-5 rounded-3xl text-2xl font-black transition-all transform hover:scale-105 shadow-2xl flex items-center gap-4">
+                        <i class="fab fa-whatsapp"></i> Chatear Ahora
+                    </a>
+                    <span class="text-white/70 text-sm font-bold uppercase tracking-widest">Atención inmediata • 8am a 6pm</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-500 py-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center space-x-3 mb-10">
+                <span class="text-green-500 text-4xl"><i class="fas fa-leaf"></i></span>
+                <span class="text-2xl font-black text-white uppercase tracking-tighter">EcoHortalizas</span>
+            </div>
+            <div class="flex justify-center space-x-10 mb-12">
+                <a href="#" class="hover:text-green-500 transition-colors text-2xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-green-500 transition-colors text-2xl"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-green-500 transition-colors text-2xl"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="text-xs font-medium border-t border-gray-800 pt-10">© 2024 EcoHortalizas. Cosechando bienestar para tu familia.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
